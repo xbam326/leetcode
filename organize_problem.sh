@@ -36,8 +36,15 @@ cp "$ORIGINAL_FILE" "$PROBLEM_DIR/step1.$EXT"
 cp "$ORIGINAL_FILE" "$PROBLEM_DIR/step2.$EXT"
 cp "$ORIGINAL_FILE" "$PROBLEM_DIR/step3.$EXT"
 
-# 空のmemo.mdを作成
-touch "$PROBLEM_DIR/memo.md"
+# memo.mdを作成（テンプレート付き）
+cat > "$PROBLEM_DIR/memo.md" << 'EOF'
+## step1
+
+## step2
+
+## step3
+
+EOF
 
 # 元のファイルを削除（オプション）
 rm "$ORIGINAL_FILE"
