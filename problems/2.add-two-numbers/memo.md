@@ -107,4 +107,5 @@ def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optio
 時間計算量: O(n)
 
 ## step3
+- 何回も消して書くと頭のリソースの使用量がだんだん小さくできている感覚がある
 
