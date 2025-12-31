@@ -49,9 +49,5 @@
       - そもそも今回letterに含まれる文字ではなかったし、今後は意図がない場合はcharを使う
 
 
-
-
-
-
 ## step3
-
+ - open_parenthesesとopen_parentheses_stackという最初の文字列が同じものを定義したが、可能であれば異なる方が早く読めるし、suggestの面でも選び間違いがないのでいいと思った
