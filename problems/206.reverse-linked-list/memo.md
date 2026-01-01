@@ -10,7 +10,7 @@
   - popしてnextをstack[-1]にしていき、最後はnextをNoneにする
   - 気になるところ
     - 最初だけ別で処理しているのをやめたい
-    - 
+    - reversed_headがNoneの時(whileの初回)に最後にreversed_head = nodeにすればいいことに気づいた
 
 ## step2
 

@@ -20,19 +20,15 @@ class Solution:
             node_stack.append(node)
             node = node.next
 
-        if node_stack:
-            reversed_head = node_stack.pop()
-            if node_stack:
-                reversed_head.next = node_stack[-1]
-            else:
-                reversed_head.next = None
-
         while node_stack:
             node = node_stack.pop()
             if node_stack:
                 node.next = node_stack[-1]
             else:
                 node.next = None
+
+            if reversed_head is None:
+                reversed_head = node
 
         return reversed_head
 
