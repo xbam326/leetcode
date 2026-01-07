@@ -10,7 +10,6 @@ from collections import Counter
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
         counter = Counter(nums)
-
         frequent_nums = []
 
         for num, _count in counter.most_common():
