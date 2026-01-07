@@ -54,6 +54,8 @@ for num, _count in counter.most_common():
   - 空間計算量はO(m)
 
 ## step3
+- defaultdictの初期値(今回はint)を忘れない
+- key=~getの書き方はすっきりしているので毎回調べず書けるようになりたい
 
 
 
