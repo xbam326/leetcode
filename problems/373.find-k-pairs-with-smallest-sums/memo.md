@@ -56,5 +56,10 @@ def kSmallestPairs(
 - 一旦、`enqueue_if_valid_and_not_visited`の対応を行う
 - 個人的には`visited_pair_set`にすると候補というニュアンスが薄れる気がする
 - candidateにaddしたという意味で`processed`を使っていたがなんでも`process`なので`added`とかにしておく
+
 ## step3
+- 関数の中でnum1_index, num2_indexと書くと、読む量が増えてくどく感じたのでi,jにした
+- n1_indexでも十分伝わると思ったので少し省略した
+- データ構造を名前に含めがちな癖があるので`added_indice_set`とせず`added_indice`とした
+  
 
