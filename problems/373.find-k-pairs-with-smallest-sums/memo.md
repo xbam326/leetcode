@@ -37,6 +37,24 @@ def kSmallestPairs(
   - 最初の提出では重複して同じペアをカウントしてしまったが、その後修正したらAcceptedになった
 
 ## step2
+- 次のindexの存在確認とリストへの追加のところがごちゃごちゃしてるように感じるし、繰り返しているように見える
+- 時間計算量はO(klogk),空間計算量はO(k)だと思う
+- 他の人のコードを読む
+- https://github.com/Hiroto-Iizuka/coding_practice/pull/10/files
+  - 十分に理解できておらず、swapさせるうまみみたいなのがわからなかった
+- https://github.com/mamo3gr/arai60/pull/10/files
+  - `空間計算量を求めたあと、実際のどの程度のメモリを使用するか推定されましたでしょうか？もししていないのであれば、推定することをお勧めいたします。推定するには、時間計算量の式に最大サイズを代入し、 1 要素当たりのサイズを掛けてみてください。`. `sys.getsizeof`など勉強になった
+  - 自分で言うところのsum_heapは最小値候補なので、`candidates`とした方が良いように思った
+    - 自分の命名だと意味が付け加えられていないように感じた
+  - `enqueue_if_valid_and_not_visited`確かにわかりやすい
+- https://github.com/Yuto729/LeetCode_arai60/pull/16/files
+  - `C++： 約 1～10 億ステップ/秒`
+    - `CPU の周波数が数 GHz 程度であるため、IPC（Instructions per Cycle）を 1 と仮定すると、1 秒間に数十億命令を実行できます。C++ はオーバーヘッドが小さく、1 ステップを数命令〜数十命令で実行できるため、おおよそ 1～10 億ステップ/秒が目安となります。`
+  - `Python： 約 100 万～1000 万ステップ/秒` 
+    - `インタープリタ方式によるオーバーヘッドが大きく、C++ の約 100 倍遅いため、この程度が目安になります。`
 
+- 一旦、`enqueue_if_valid_and_not_visited`の対応を行う
+- 個人的には`visited_pair_set`にすると候補というニュアンスが薄れる気がする
+- candidateにaddしたという意味で`processed`を使っていたがなんでも`process`なので`added`とかにしておく
 ## step3
 
