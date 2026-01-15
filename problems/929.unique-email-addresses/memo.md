@@ -10,3 +10,23 @@
   - normalized email address/canonical email address
 
 - ローカルパートとドメインパートでルールが異なるので分けたい気持ちになったがドメインパートはそのままくっつけるだけなのでコメントで補足に留めた（より複雑なルールに対応する時にローカルとドメインでそれぞれ関数にしてもらうつもり）
+
+## step2
+- 他の人のコードを読む
+- https://github.com/Hiroto-Iizuka/coding_practice/pull/14/files
+  - partition()
+    - https://docs.python.org/ja/3/library/stdtypes.html#str.partition
+    - 区切り文字を含めた3要素のタプルが返却される
+    - 区切り文字がない場合は真ん中の要素に空文字列が入る
+    - いきなり`(local_name, _, domain_name)  = email.partition("@")`でいいと思った
+      - 真ん中がいらないなら`split('@')`だが@が入っていない場合問題が出てくるので`local_name, domain_name, *rest = email.split("@")`よりもpartitionの方が良さそうに思った
+    - for文で書くよりこっちの方がわかりやすいと思った
+- https://github.com/mamo3gr/arai60/pull/14/files
+  - 走査を1回にした場合のような感じでstep1を解いていた
+  - step1で十分わかりやすく感じた
+  - `あ、あと、文字列の追記は文字列の再構築が走るので、(CPython は最適化されるみたいですが、)指摘されたらリストに append して join ですね。`
+  - 短くてわかりやすいくらいの理由で+=で書いていたが理由がなければ .joinで書くようにする(長い文字列を都度再構築させていないかという不安を感じさせない)
+  - `あくまで個人的な感覚ですが、 try except は重そうという印象があります。実際にどの程度重いかは実装してみないと何とも言えません。個人的には、エラーコード等で代替するなど、現実的なコストで避けられるのであれば避けたいです。この辺りは所属するチームの平均的な書き方に合わせることをお勧めいたします。`
+    - try-exceptは重そうという感覚を持っておく
+
+
