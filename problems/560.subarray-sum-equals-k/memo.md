@@ -92,4 +92,6 @@ class Solution:
 
 
 ## step3
-
+- step1だと結構複雑に考えていたが、step2で書き換えたことによってロジックも扱う変数もスッキリしたので段違いでわかりやすく感じる
+- 毎回right - left = k　=> left = right - k を考え`prefix_sum_to_count[prefix_sum - k]`としている
+  - この辺がスムーズに変換するのが苦手みたいなので訓練したい
