@@ -17,6 +17,7 @@ https://neetcode.io/problems/count-connected-components/question
   - step2で確かめてみる
   - 時間計算量はedgeの格納でO(m)、幅優先探索でO(n+n)だと思う(node(n)edge(m))
   - 空間計算量はedgeの格納でO(m)、幅優先探索でO(n+n)だと思う(node(n)edge(m))
+- small_to_large_edgesと書いていたが両側から管理するようにしたので命名が適さなくなった
 
 ## step2
 - 一旦UnionFindでもやってみる
@@ -66,4 +67,7 @@ adjancy = [[] for _ in range(num_nodes)]
   -  
 - そういえばnodeと癖で書いてしまったがnodeは情報が少ないのでやめるように指摘されていたのを忘れていた
 ## step3
+- 8分ほどで書けた
+- ケアレスミスもなく、1度でpassした
+- edge_dict＝>vertex_to_neghbersに修正した
 

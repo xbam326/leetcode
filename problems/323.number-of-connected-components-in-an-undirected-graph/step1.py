@@ -5,10 +5,10 @@ import collections
 class Solution:
     def countComponents(self, n: int, edges: List[List[int]]) -> int:
         unvisited = set(range(n))
-        small_to_large_edges = collections.defaultdict(set)
+        edge_dict = collections.defaultdict(set)
         for node1, node2 in edges:
-            small_to_large_edges[node1].add(node2)
-            small_to_large_edges[node2].add(node1)
+            edge_dict[node1].add(node2)
+            edge_dict[node2].add(node1)
 
         connected_component_count = 0
 
@@ -19,7 +19,7 @@ class Solution:
 
             while connected_component:
                 connected_node = connected_component.pop()
-                for node in small_to_large_edges[connected_node]:
+                for node in edge_dict[connected_node]:
                     if node not in unvisited:
                         continue
                     connected_component.append(node)
