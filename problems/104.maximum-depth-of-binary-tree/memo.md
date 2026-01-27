@@ -47,4 +47,6 @@ class Solution:
 ```
 
 ## step3
+- step3はdepthも一緒に更新していく方法にした
+- どの方法も5分以内に書けた
 
