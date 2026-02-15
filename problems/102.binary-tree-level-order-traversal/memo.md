@@ -28,4 +28,5 @@
 - step2は再帰で書いてみる
 
 ## step3
+- step1と同じやり方でforとwhile Trueの部分を修正して書いた
 
