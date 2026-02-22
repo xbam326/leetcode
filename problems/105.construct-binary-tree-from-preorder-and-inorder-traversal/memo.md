@@ -16,6 +16,36 @@ inorder: 左部分木 → 根 → 右部分木
 
 
 ## step2
+- 時間計算量は最悪O(N^2)(全部left)で最良でO(N)(全部right),空間計算量はO(N)
+- あらかじめinorderでvalue_to_indexを作っておくと常にO(N)にできる
+- 他の人のコードをみる
+- https://github.com/plushn/SWE-Arai60/pull/29/changes
+  - stackでの実装も可能
+  - step1の`mid`という変数名は気になった(真ん中でない場合もあるため)rootとかparentとかの方が個人的にはしっくりくる
+  - step2の実装時に`TreeNode()`で初期化して後からvalを設定していくところも若干抵抗があった
+    - 最後まで読まないとこれで問題ないかどうかがわからないから
+- https://github.com/mamo3gr/arai60/pull/28/changes
+  - `再帰で次に渡す配列は、コピーではなくインデックスにすると、メモリ使用量が減らせる`自分の解法は配列をcopyしていっているため空間計算量はO(N)ではなく、O(N^2)になっていた
+  - step1のコード見やすかった。下記は変数にした方が認知負荷を減らせそう。あとreturnの部分も最後に組み立てるイメージが湧いてわかりやすかった。
+```
+inorder_left = inorder[:root_index]
+inorder_right = inorder[root_index + 1 :]
+
+preorder_left = preorder[1 : len(inorder_left) + 1]
+preorder_right = preorder[len(inorder_left) + 1 :]
+```
+  - dataclassを自分から使えないので選択肢に入れたい
+  - 再帰でないやり方もあるが今回は自分としては再帰の方がしっくりきた
+  - `インデックスの操作に苦戦する。いつまで経っても苦手だ、これ。`自分も毎回苦労しており、特にsliceの含む含まないをCLIの対話モードで確認しているが早く抜け出したい
+  - `array.array` を使うと、スライスをコピーしなくても書ける。
+    - https://github.com/Yoshiki-Iwasa/Arai60/pull/33#discussion_r1688357607
+    - https://docs.python.org/3.13/library/array.html  
+  - `array.array`と番兵の部分が難しくて消化不良だが後から見返す
+- https://github.com/naoto-iwase/leetcode/pull/34
+  - 実装2のelseからが何をしているのかがわからなかった。。。
+- だいぶ消化不良だが、後からまた戻ってくるようにする
+- step2ではdictに入れてindexの探索をO(N)でできるように改良する部分だけ対応する
+- しようと思ったがそうすると再帰で配列のsliceを渡せなくなり難しいので諦める
 
 ## step3
 
